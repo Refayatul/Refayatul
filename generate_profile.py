@@ -266,7 +266,7 @@ def render_svg(st: dict, theme: str = "dark") -> str:
 
   {mark_svg}
   <text x="59" y="34" fill="{p['fg']}" font-size="16" font-weight="600" letter-spacing="0.07em">MD. REFAYATUL ISLAM</text>
-  <text x="59" y="51" fill="{p['muted']}" font-size="10.5" letter-spacing="0.03em">b.sc. cse (bup) · on-device speech &amp; systems</text>
+  <text x="59" y="51" fill="{p['muted']}" font-size="10.5" letter-spacing="0.03em">b.sc. cse (bup) · applied ml, speech &amp; systems</text>
 
   <circle cx="{W - 178}" cy="36" r="3" fill="{p['rose']}" class="pulse"/>
   <text x="{W - 24}" y="40" fill="{p['muted']}" font-size="9.5" text-anchor="end" letter-spacing="0.08em">LAST ACTIVE {esc(st['last_active'])}</text>
@@ -286,7 +286,7 @@ def render_svg(st: dict, theme: str = "dark") -> str:
   {"".join(stat_svg)}
 
   <line x1="20" y1="{H - 28}" x2="{W - 20}" y2="{H - 28}" stroke="{p['line_soft']}" stroke-width="1"/>
-  <text x="24" y="{H - 10}" fill="{p['muted']}" font-size="9" letter-spacing="0.08em">LOW-RESOURCE SPEECH · EDGE INFERENCE · LOCAL-FIRST</text>
+  <text x="24" y="{H - 10}" fill="{p['muted']}" font-size="9" letter-spacing="0.08em">APPLIED ML · EDGE INFERENCE · LOW-RESOURCE NLP · SYSTEMS</text>
   <text x="{W - 24}" y="{H - 10}" fill="{p['muted']}" font-size="9" text-anchor="end" letter-spacing="0.08em">LIVE · GITHUB GRAPHQL</text>
 </svg>
 '''
