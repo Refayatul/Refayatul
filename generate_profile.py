@@ -154,14 +154,14 @@ def read_previous_total(svg_path: pathlib.Path) -> int | None:
 
 def render_svg(st: dict, theme: str = "dark") -> str:
     p = PALETTES[theme]
-    W, H = 820, 296
+    W, H = 820, 272
 
     days = st["days"]
     n = len(days)
     chart_x = 24
     chart_w = 556
-    top_grid = 110
-    bot_grid = 228
+    top_grid = 104
+    bot_grid = 208
     mid_y = (top_grid + bot_grid) / 2.0
     max_half = (bot_grid - top_grid) / 2.0 - 4
     step = chart_w / max(n - 1, 1)
@@ -213,13 +213,12 @@ def render_svg(st: dict, theme: str = "dark") -> str:
             f'stroke="{col}" stroke-width="{sw}" stroke-linecap="round"/>'
         )
 
-    rx = 616
+    rx = 618
     rows = [
         ("CONTRIBUTIONS", f"{st['total']:,}"),
-        ("PUBLIC REPOS", f"{st['public_repos']}"),
+        ("ORIGINAL REPOS", f"{st['public_repos']}"),
         ("RELEASES", f"{st['release_count']} tagged"),
         ("LATEST TAG", st["latest_rel"]),
-        ("LONGEST STREAK", f"{st['longest_streak']}d"),
     ]
     stat_svg = []
     sy = 94
@@ -230,10 +229,10 @@ def render_svg(st: dict, theme: str = "dark") -> str:
         val_color = p["rose_hi"] if idx == 0 else p["fg"]
         val_size = "22" if idx == 0 else "12.5"
         stat_svg.append(
-            f'<text x="{rx}" y="{sy + (24 if idx == 0 else 16)}" fill="{val_color}" font-size="{val_size}" '
+            f'<text x="{rx}" y="{sy + (24 if idx == 0 else 17)}" fill="{val_color}" font-size="{val_size}" '
             f'font-weight="{"600" if idx == 0 else "400"}">{esc(v)}</text>'
         )
-        sy += 42 if idx == 0 else 32
+        sy += 46 if idx == 0 else 36
 
     mark_heights = [8, 16, 24, 14, 7]
     mark_svg = "".join(
@@ -266,15 +265,15 @@ def render_svg(st: dict, theme: str = "dark") -> str:
   <rect width="{W}" height="{H}" fill="{p['bg']}"/>
 
   {mark_svg}
-  <text x="59" y="34" fill="{p['fg']}" font-size="15.5" font-weight="600" letter-spacing="0.06em">REFAYATUL<tspan fill="{p['rose']}">(1)</tspan></text>
-  <text x="59" y="51" fill="{p['muted']}" font-size="10.5" letter-spacing="0.03em">on-device voice ai · local-first tools · mirpur, dhaka</text>
+  <text x="59" y="34" fill="{p['fg']}" font-size="16" font-weight="600" letter-spacing="0.07em">REFAYATUL</text>
+  <text x="59" y="51" fill="{p['muted']}" font-size="10.5" letter-spacing="0.03em">offline voice ai · linux · android · web</text>
 
   <circle cx="{W - 178}" cy="36" r="3" fill="{p['rose']}" class="pulse"/>
   <text x="{W - 24}" y="40" fill="{p['muted']}" font-size="9.5" text-anchor="end" letter-spacing="0.08em">LAST ACTIVE {esc(st['last_active'])}</text>
 
   <line x1="20" y1="68" x2="{W - 20}" y2="68" stroke="{p['line']}" stroke-width="1"/>
 
-  <text x="{chart_x}" y="92" fill="{p['muted']}" font-size="9.5" letter-spacing="0.1em">ACTIVITY ENVELOPE · LOG1P(DAILY) · {n}D</text>
+  <text x="{chart_x}" y="90" fill="{p['muted']}" font-size="9.5" letter-spacing="0.1em">DAILY CONTRIBUTIONS · LOG SCALE · {n}D</text>
 
   <line x1="{chart_x}" y1="{top_grid}" x2="{chart_x + chart_w}" y2="{top_grid}" stroke="{p['line_soft']}" stroke-dasharray="2 4" stroke-width="0.9"/>
   <line x1="{chart_x}" y1="{mid_y:.1f}" x2="{chart_x + chart_w}" y2="{mid_y:.1f}" stroke="{p['line']}" stroke-width="0.8"/>
@@ -287,8 +286,8 @@ def render_svg(st: dict, theme: str = "dark") -> str:
   {"".join(stat_svg)}
 
   <line x1="20" y1="{H - 28}" x2="{W - 20}" y2="{H - 28}" stroke="{p['line_soft']}" stroke-width="1"/>
-  <text x="24" y="{H - 10}" fill="{p['muted']}" font-size="9" letter-spacing="0.08em">GITHUB ACTIONS · LIVE GRAPHQL · NO THIRD-PARTY WIDGETS</text>
-  <text x="{W - 24}" y="{H - 10}" fill="{p['muted']}" font-size="9" text-anchor="end" letter-spacing="0.08em">UTC+06:00</text>
+  <text x="24" y="{H - 10}" fill="{p['muted']}" font-size="9" letter-spacing="0.08em">DHAKA · UTC+06:00</text>
+  <text x="{W - 24}" y="{H - 10}" fill="{p['muted']}" font-size="9" text-anchor="end" letter-spacing="0.08em">LIVE · GITHUB GRAPHQL</text>
 </svg>
 '''
 
