@@ -11,9 +11,9 @@ Computer Science & Engineering graduate from **Bangladesh University of Professi
 ### Publications
 
 - **DeepAir-Dhaka: Spatiotemporal PM2.5 Forecasting using ConvLSTM for Neighborhood-Level Air Quality Mapping**<br>
-  **M. R. Islam**, P. Chanda, A. A. Galib, M. Akter, R. Yasmin, S. Ahmed · *IEEE COMPAS 2026*, pp. 1–6 · [IEEE Xplore](https://ieeexplore.ieee.org/document/11834309) · [DOI](https://doi.org/10.1109/COMPAS72317.2026.11834309)
+  **Md. Refayatul Islam**, P. Chanda, A. A. Galib, M. Akter, R. Yasmin, S. Ahmed · *IEEE COMPAS 2026*, pp. 1–6 · [IEEE Xplore](https://ieeexplore.ieee.org/document/11834309) · [DOI](https://doi.org/10.1109/COMPAS72317.2026.11834309)
 - **Parameter-Efficient Transformers for Deepfake Detection Under Domain Shift and Image Corruption**<br>
-  R. M. Majumder, S. Hossain, **M. R. Islam**, M. S. Hasan, R. Yasmin · *IEEE COMPAS 2026*, pp. 1–6 · [IEEE Xplore](https://ieeexplore.ieee.org/document/11834320) · [DOI](https://doi.org/10.1109/COMPAS72317.2026.11834320)
+  R. M. Majumder, S. Hossain, **Md. Refayatul Islam**, M. S. Hasan, R. Yasmin · *IEEE COMPAS 2026*, pp. 1–6 · [IEEE Xplore](https://ieeexplore.ieee.org/document/11834320) · [DOI](https://doi.org/10.1109/COMPAS72317.2026.11834320)
 
 ### Selected Systems & Tools
 
