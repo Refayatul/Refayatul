@@ -6,7 +6,16 @@
 
 <br>
 
-Computer Science & Engineering graduate from **Bangladesh University of Professionals (BUP)**. Interested in **applied machine learning**, **on-device inference**, **low-resource speech & NLP (Bengali, Arabic)**, **computer vision**, and **local-first systems**.
+Computer Science & Engineering graduate from **Bangladesh University of Professionals (BUP)**. Interested in **applied machine learning**, **computer vision**, **on-device speech & low-resource NLP (Bengali, Arabic)**, and **local-first systems**.
+
+### Publications
+
+- **DeepAir-Dhaka: Spatiotemporal PM2.5 Forecasting using ConvLSTM for Neighborhood-Level Air Quality Mapping**<br>
+  **M. R. Islam**, P. Chanda, A. A. Galib, M. Akter, R. Yasmin, S. Ahmed · *IEEE COMPAS 2026*, pp. 1–6 · [IEEE Xplore](https://ieeexplore.ieee.org/document/11834309) · [DOI](https://doi.org/10.1109/COMPAS72317.2026.11834309)
+- **Parameter-Efficient Transformers for Deepfake Detection Under Domain Shift and Image Corruption**<br>
+  R. M. Majumder, S. Hossain, **M. R. Islam**, M. S. Hasan, R. Yasmin · *IEEE COMPAS 2026*, pp. 1–6 · [IEEE Xplore](https://ieeexplore.ieee.org/document/11834320) · [DOI](https://doi.org/10.1109/COMPAS72317.2026.11834320)
+
+### Selected Systems & Tools
 
 - **[HushType](https://addons.mozilla.org/en-US/firefox/addon/hushtype/)** — client-side Firefox speech-to-text via tinyasr WebAssembly (AudioWorklet 16 kHz resampling, SHA-256 verified IndexedDB cache, 37 packs incl. Bengali, zero telemetry)
 - **[Iqra](https://github.com/Refayatul/Iqra)** — offline Quranic speech recognition with on-device ONNX Runtime (Kotlin / Jetpack Compose, 22 tafsirs) · [Android APK](https://github.com/Refayatul/Iqra/releases/latest) · [Firefox Extension](https://addons.mozilla.org/en-US/firefox/addon/find-quran/)
