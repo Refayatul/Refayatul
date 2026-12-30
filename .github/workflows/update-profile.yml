@@ -1,0 +1,45 @@
+name: Update profile waveform
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: profile-waveform
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate SVGs
+        env:
+          # Default GITHUB_TOKEN cannot read private/restricted contributions.
+          # Add a secret PROFILE_GH_TOKEN (read:user) to keep private counts synced.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_USER: Refayatul
+        run: python3 generate_profile.py
+
+      - name: Commit updated assets
+        run: |
+          if git diff --quiet assets/; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/dark_mode.svg assets/light_mode.svg
+          git commit -m "chore: refresh contribution waveform"
+          git push
